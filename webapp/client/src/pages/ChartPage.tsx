@@ -914,7 +914,11 @@ export function ChartPage() {
   const lastOrder = resolvedOrders.length > 0 ? resolvedOrders[resolvedOrders.length - 1]! : null;
 
   return (
-    <div className="flex flex-col max-w-xl mx-auto w-full pb-6">
+    <div className="flex flex-col max-w-xl mx-auto w-full pb-6 desk:max-w-none desk:mx-0 desk:px-4 desk:pt-3 desk:grid desk:grid-cols-[minmax(0,1fr)_340px] desk:gap-x-4 desk:items-start">
+      {/* Coluna principal (desktop): ativo/relogio/robo/grafico/sinal/entradas abertas. No
+          celular e so a sequencia normal de cima pra baixo (o grid de 2 colunas so ativa a
+          partir do breakpoint "desk"). */}
+      <div className="flex flex-col min-w-0">
       {/* Notificacao de resultado — igual ao site oficial, aparece flutuando por cima de tudo
           quando a corretora confirma o fechamento da entrada, some sozinha depois de alguns
           segundos. Nao depende do usuario estar olhando o card "Ultima operacao" pra saber. */}
@@ -1059,7 +1063,7 @@ export function ChartPage() {
       {/* Grafico — sem cabecalho proprio agora (o nome do ativo/M1/AO VIVO ja ficam na linha
           acima, fora do card). */}
       <div className="mx-3 sm:mx-6 mt-2 rounded-xl border border-slate-800 bg-slate-900 overflow-hidden">
-        <div className="h-64 sm:h-80">
+        <div className="h-64 sm:h-80 desk:h-[460px]">
           {candles.length > 0 ? (
             <CandleChart ref={chartRef} candles={candles} liveCandle={liveCandle} markers={markers} activeOrders={activeOrderLines} srLevels={srLevels} fill />
           ) : (
@@ -1150,11 +1154,17 @@ export function ChartPage() {
         </div>
       )}
 
+      </div>
+
+      {/* Coluna lateral (desktop): estrategias em formacao + ultima operacao, lado a lado com a
+          coluna principal em vez de empilhadas embaixo do grafico (so a partir do breakpoint
+          "desk" — no celular essa div vira so uma continuacao normal da coluna unica). */}
+      <div className="flex flex-col">
       {/* Estrategias se formando — colapsavel: o cabecalho (chevron) liga/desliga o card
           inteiro, e "Ver todas"/"Ver menos" alterna entre so as 2 mais perto de confirmar e a
           lista inteira. Visual simplificado (so a barra + "X de Y") — a versao detalhada (com
           %, CALL/PUT, placar) continua no seletor de ativo acima (renderWatchlistRow). */}
-      <div className="mx-3 sm:mx-6 mt-3 rounded-xl border border-slate-800 bg-slate-900 overflow-hidden">
+      <div className="mx-3 sm:mx-6 mt-3 desk:mt-0 rounded-xl border border-slate-800 bg-slate-900 overflow-hidden">
         <button
           type="button"
           onClick={() => setWatchlistCardOpen((v) => !v)}
@@ -1214,9 +1224,13 @@ export function ChartPage() {
           </span>
         </div>
       )}
+      </div>
 
-      {/* Entrada manual — clique SEMPRE explicito do usuario, nunca automatico (ver comentario
-          no topo do arquivo). DEMO/REAL mudou pro cabecalho (dropdown) — ver Header.tsx. */}
+      {/* Entrada manual + botoes — ocupa as duas colunas no desktop (fica largo, embaixo do
+          grafico e da coluna lateral, em vez de espremido na coluna principal estreita). Clique
+          SEMPRE explicito do usuario, nunca automatico (ver comentario no topo do arquivo).
+          DEMO/REAL mudou pro cabecalho (dropdown) — ver Header.tsx. */}
+      <div className="desk:col-span-2 flex flex-col">
       <div className="mx-3 sm:mx-6 mt-3 grid grid-cols-3 gap-2 text-xs">
         <label className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 block">
           <div className="text-slate-500">Entrada</div>
@@ -1272,6 +1286,7 @@ export function ChartPage() {
       {orderMessage && (
         <div className={`mx-3 sm:mx-6 mt-2 text-xs ${orderStatus === 'placed' ? 'text-emerald-400' : 'text-rose-400'}`}>{orderMessage}</div>
       )}
+      </div>
     </div>
   );
 }
