@@ -1224,14 +1224,15 @@ export function ChartPage() {
           </span>
         </div>
       )}
-      </div>
 
-      {/* Entrada manual + botoes — ocupa as duas colunas no desktop (fica largo, embaixo do
-          grafico e da coluna lateral, em vez de espremido na coluna principal estreita). Clique
-          SEMPRE explicito do usuario, nunca automatico (ver comentario no topo do arquivo).
-          DEMO/REAL mudou pro cabecalho (dropdown) — ver Header.tsx. */}
-      <div className="desk:col-span-2 flex flex-col">
-      <div className="mx-3 sm:mx-6 mt-3 grid grid-cols-3 gap-2 text-xs">
+      {/* Entrada manual + botoes — pedido explicito do usuario: ficar do LADO DIREITO do
+          grafico (na coluna lateral, junto com estrategias/ultima operacao) em vez de embaixo
+          ocupando a largura toda, pra facilitar de fazer a entrada olhando os dois ao mesmo
+          tempo. Empilha em 1 coluna a partir do "desk" (a coluna lateral so tem ~340px, 3
+          campos ou 2 botoes lado a lado nao cabem bem) — no celular continua em linha, igual
+          antes. Clique SEMPRE explicito do usuario, nunca automatico (ver comentario no topo
+          do arquivo). DEMO/REAL mudou pro cabecalho (dropdown) — ver Header.tsx. */}
+      <div className="mx-3 sm:mx-6 mt-3 grid grid-cols-3 desk:grid-cols-1 desk:gap-2 gap-2 text-xs">
         <label className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 block">
           <div className="text-slate-500">Entrada</div>
           <input
@@ -1260,7 +1261,7 @@ export function ChartPage() {
         </label>
       </div>
 
-      <div className="mx-3 sm:mx-6 mt-3 grid grid-cols-2 gap-3">
+      <div className="mx-3 sm:mx-6 mt-3 grid grid-cols-2 desk:grid-cols-1 gap-3 desk:gap-2">
         <button
           type="button"
           onClick={() => placeOrder('PUT')}
