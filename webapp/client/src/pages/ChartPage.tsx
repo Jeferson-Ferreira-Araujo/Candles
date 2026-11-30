@@ -1232,7 +1232,7 @@ export function ChartPage() {
           campos ou 2 botoes lado a lado nao cabem bem) — no celular continua em linha, igual
           antes. Clique SEMPRE explicito do usuario, nunca automatico (ver comentario no topo
           do arquivo). DEMO/REAL mudou pro cabecalho (dropdown) — ver Header.tsx. */}
-      <div className="mx-3 sm:mx-6 mt-3 grid grid-cols-3 desk:grid-cols-1 desk:gap-2 gap-2 text-xs">
+      <div className="mx-3 sm:mx-6 mt-3 grid grid-cols-3 gap-2 text-xs">
         <label className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 block">
           <div className="text-slate-500">Entrada</div>
           <input
